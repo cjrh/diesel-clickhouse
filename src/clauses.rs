@@ -3,7 +3,7 @@
 
 use diesel::expression::{AsExpression, Expression, SqlLiteral, expression_types::Untyped};
 use diesel::query_builder::{AsQuery, AstPass, Query, QueryFragment, QueryId};
-use diesel::query_dsl::{QueryDsl, RunQueryDsl, methods::SelectDsl};
+use diesel::query_dsl::{QueryDsl, RunQueryDslSupport, methods::SelectDsl};
 use diesel::query_source::{AppearsInFromClause, QuerySource};
 use diesel::result::{Error, QueryResult};
 use diesel::sql_types::Double;
@@ -942,7 +942,7 @@ macro_rules! impl_query_source_query_dsl {
         {
         }
 
-        impl<$($generic),+, Conn> RunQueryDsl<Conn> for $wrapper<$($generic),+>
+        impl<$($generic),+> RunQueryDslSupport for $wrapper<$($generic),+>
         where
             $($bounds)+
             Self: AsQuery,
@@ -1115,7 +1115,7 @@ macro_rules! impl_query_wrapper_traits {
             type SqlType = Q::SqlType;
         }
 
-        impl<$($generic),+, Conn> RunQueryDsl<Conn> for $wrapper<$($generic),+> {}
+        impl<$($generic),+> RunQueryDslSupport for $wrapper<$($generic),+> {}
     };
 }
 
