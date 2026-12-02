@@ -19,8 +19,9 @@ error[E0277]: the trait bound `f64: Expression` is not satisfied
 note: required by a bound in `AggregateBuilder::<ST>::arg`
  --> src/aggregates.rs
   |
+  | impl<ST> AggregateBuilder<ST>
+...
   |     pub fn arg<Expr>(self, expr: Expr) -> AggregateCall<OneAggregateArg<Expr>, ST>
-  |            --- required by a bound in this associated function
   |     where
   |         Expr: Expression,
   |               ^^^^^^^^^^ required by this bound in `AggregateBuilder::<ST>::arg`
