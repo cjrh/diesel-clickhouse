@@ -162,6 +162,10 @@ impl SqlDialect for ClickHouse {
     // `AsyncClickHouseConnection::insert_batch`, which drives the `clickhouse`
     // client's RowBinary inserter (see `docs/USAGE.md`).
     type BatchInsertSupport = sql_dialect::batch_insert_support::DoesNotSupportBatchInsert;
+    // ClickHouse has no `UPDATE ... FROM`-style batch update: row changes are
+    // `ALTER TABLE ... UPDATE` mutations, which Diesel's batch update cannot
+    // render.
+    type BatchUpdateSupport = sql_dialect::batch_update_support::DoesNotSupportBatchUpdate;
     type ConcatClause = sql_dialect::concat_clause::ConcatWithPipesClause;
     type DefaultValueClauseForInsert = sql_dialect::default_value_clause::AnsiDefaultValueClause;
     type EmptyFromClauseSyntax = sql_dialect::from_clause_syntax::AnsiSqlFromClauseSyntax;
@@ -177,6 +181,10 @@ impl SqlDialect for ClickHouse {
         sql_dialect::aggregate_function_expressions::NoAggregateFunctionExpressions;
     type BuiltInWindowFunctionRequireOrder =
         sql_dialect::built_in_window_function_require_order::NoOrderRequired;
+    // ClickHouse functions take arguments by position; there is no `name => value`
+    // call syntax.
+    type SqlFunctionParameterNotation =
+        sql_dialect::sql_function_parameter_notation::PositionalNotationOnly;
 }
 
 impl DieselReserveSpecialization for ClickHouse {}

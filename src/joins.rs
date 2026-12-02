@@ -14,7 +14,7 @@ use diesel::expression::{
     expression_types::Untyped, is_aggregate,
 };
 use diesel::query_builder::{AsQuery, AstPass, Query, QueryFragment, QueryId};
-use diesel::query_dsl::{QueryDsl, RunQueryDsl, methods::SelectDsl};
+use diesel::query_dsl::{QueryDsl, RunQueryDslSupport, methods::SelectDsl};
 use diesel::query_source::{AppearsInFromClause, Plus, QuerySource};
 use diesel::result::{Error, QueryResult};
 use diesel::sql_types::BoolOrNullableBool;
@@ -305,7 +305,7 @@ where
 {
 }
 
-impl<Left, Right, Constraint, Conn> RunQueryDsl<Conn> for ClickHouseJoin<Left, Right, Constraint>
+impl<Left, Right, Constraint> RunQueryDslSupport for ClickHouseJoin<Left, Right, Constraint>
 where
     Left: QuerySource + Clone,
     Right: QuerySource + Clone,

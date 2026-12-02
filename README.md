@@ -54,7 +54,7 @@ and `tests/sql_render.rs` for render examples.
 ```toml
 [dependencies]
 diesel-clickhouse = "<tag>"
-diesel = { version = "2.3", default-features = false }
+diesel = { version = "2.4", default-features = false }
 ```
 
 Enable native BigDecimal decimal values when needed:
@@ -66,7 +66,7 @@ diesel-clickhouse = { version = "<tag>", features = ["bigdecimal"] }
 
 Note that this crate re-exports `clickhouse` so you can use `diesel_clickhouse::clickhouse` to access the underlying client for features outside the scope of Diesel.
 We do not re-export `diesel` itself, so you have to verify that your `diesel` version matches.
-We are currently supporting Diesel (>=2.3, <2.4).
+We are currently supporting Diesel (>=2.4, <2.5) and diesel-async 0.10.
 
 ## Cookbook
 
