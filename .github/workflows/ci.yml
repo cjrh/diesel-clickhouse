@@ -28,12 +28,21 @@ jobs:
       - name: Harden the runner
         uses: step-security/harden-runner@1d88384fd173af6ecb012dfd0264a306b711241a # v2.22.4
         with:
-          # Audit first: record every host the job reaches without blocking
-          # any. Switch to `block` with an `allowed-endpoints` list once a few
-          # runs show which hosts it needs (crates.io, the Rust toolchain,
-          # Docker Hub for testcontainers' ClickHouse, ...).
-          egress-policy: audit
+          # Only the hosts this job reached in audit mode (StepSecurity
+          # insights, runs 46897375169 and 46898299881): GitHub, the Rust
+          # toolchain, crates.io's index and downloads, and Docker Hub for
+          # testcontainers' ClickHouse image. Add a host here if a new
+          # dependency needs one; a blocked call shows in the run's insights.
+          egress-policy: block
           disable-sudo: true
+          allowed-endpoints: >
+            github.com:443
+            static.rust-lang.org:443
+            index.crates.io:443
+            static.crates.io:443
+            registry-1.docker.io:443
+            auth.docker.io:443
+            production.cloudfront.docker.com:443
 
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -97,8 +106,15 @@ jobs:
       - name: Harden the runner
         uses: step-security/harden-runner@1d88384fd173af6ecb012dfd0264a306b711241a # v2.22.4
         with:
-          egress-policy: audit
+          # The hosts this job reached in audit mode: GitHub and its API (for
+          # zizmor's online audits) and PyPI (the action installs zizmor).
+          egress-policy: block
           disable-sudo: true
+          allowed-endpoints: >
+            github.com:443
+            api.github.com:443
+            pypi.org:443
+            files.pythonhosted.org:443
 
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
