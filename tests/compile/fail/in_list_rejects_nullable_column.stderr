@@ -10,7 +10,6 @@ note: required by a bound in `in_list`
  --> src/bind.rs
   |
   | pub fn in_list<Col, T>(column: Col, values: Vec<T>) -> InList<Col, T>
-  |        ------- required by a bound in this function
 ...
   |     Col::SqlType: SqlType<IsNull = is_nullable::NotNull>,
   |                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `in_list`
