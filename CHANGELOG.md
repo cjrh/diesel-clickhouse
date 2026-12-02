@@ -10,6 +10,11 @@ The crate's major version tracks Diesel's third-party backend surface: a Diesel
 
 ## [Unreleased]
 
+### Changed
+- Requires Diesel 2.4 (`>=2.4, <2.5`) and diesel-async 0.10, up from Diesel 2.3 and diesel-async 0.9. Callers must move both in the same step.
+- The query wrappers (`SettingsQuery`, `FormattedQuery`, `IntoOutfileQuery`, `LimitBy`, `LimitWithTies`, `WithQuery`, `QualifyQuery`, `WindowQuery`, `ClickHouseJoin` and the source wrappers such as `Final` and `Sample`) now implement Diesel 2.4's `RunQueryDslSupport` marker instead of `RunQueryDsl` directly. Diesel and diesel-async both derive their `RunQueryDsl` from it, so `.load(&mut conn).await` on a wrapper keeps working under diesel-async 0.10.
+- The backend declares no batch `UPDATE` support and positional-only function arguments, Diesel 2.4's two new dialect options. ClickHouse row changes are `ALTER TABLE ... UPDATE` mutations, and its functions take no named arguments.
+
 ## [0.11.1] — 2026-10-03
 
 ### Fixed

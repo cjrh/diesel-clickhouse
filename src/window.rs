@@ -4,7 +4,7 @@ use diesel::backend::Backend;
 use diesel::expression::functions::define_sql_function;
 use diesel::expression::{AppearsOnTable, Expression, SelectableExpression, ValidGrouping};
 use diesel::query_builder::{AstPass, Query, QueryFragment, QueryId};
-use diesel::query_dsl::RunQueryDsl;
+use diesel::query_dsl::RunQueryDslSupport;
 use diesel::result::{Error, QueryResult};
 use diesel::sql_types::{BigInt, SingleValue, SqlType};
 
@@ -459,7 +459,7 @@ where
     type SqlType = Q::SqlType;
 }
 
-impl<Q, Predicate, Conn> RunQueryDsl<Conn> for QualifyQuery<Q, Predicate> {}
+impl<Q, Predicate> RunQueryDslSupport for QualifyQuery<Q, Predicate> {}
 
 impl<Q, Predicate> QueryId for QualifyQuery<Q, Predicate>
 where
@@ -476,7 +476,7 @@ where
     type SqlType = Q::SqlType;
 }
 
-impl<Q, Bindings, Conn> RunQueryDsl<Conn> for WindowQuery<Q, Bindings> {}
+impl<Q, Bindings> RunQueryDslSupport for WindowQuery<Q, Bindings> {}
 
 impl<Q, Bindings> QueryId for WindowQuery<Q, Bindings>
 where
